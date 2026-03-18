@@ -1,0 +1,2 @@
+lift_comm
+-DCMAKE_BUILD_TYPE=RelWithDebInfo -G Unix Makefiles -DCATKIN_DEVEL_PREFIX=/home/hwm/Document/lift_comm/devel_isolated -DCMAKE_INSTALL_PREFIX=/home/hwm/Document/lift_comm/install_isolated

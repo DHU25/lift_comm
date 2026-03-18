@@ -1,0 +1,12 @@
+{
+    "cmake.sourceDirectory": "/home/hwm/Document/lift_comm/src/lift_comm",
+    "python.autoComplete.extraPaths": [
+        "/home/hwm/Document/lift_comm/devel/lib/python3/dist-packages",
+        "/opt/ros/noetic/lib/python3/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/hwm/Document/lift_comm/devel/lib/python3/dist-packages",
+        "/opt/ros/noetic/lib/python3/dist-packages"
+    ],
+    "ros.distro": "noetic"
+}

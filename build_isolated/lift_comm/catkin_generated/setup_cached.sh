@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+# generated from catkin/python/catkin/environment_cache.py
+
+# based on a snapshot of the environment before and after calling the setup script
+# it emulates the modifications of the setup script without recurring computations
+
+# new environment variables
+
+# modified environment variables
+export CMAKE_PREFIX_PATH="/home/hwm/Document/lift_comm/devel_isolated/lift_comm:$CMAKE_PREFIX_PATH"
+export PATH='/opt/ros/noetic/bin:/home/hwm/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand:/home/hwm/.vscode-server/data/User/globalStorage/github.copilot-chat/copilotCli:/home/hwm/.local/bin:/home/hwm/.vscode-server/bin/ce099c1ed25d9eb3076c11e4a280f3eb52b4fbeb/bin/remote-cli:/home/hwm/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files (x86)/Common Files/MVS/Runtime/Win32_i86:/mnt/c/Program Files (x86)/Common Files/MVS/Runtime/Win64_x64:/mnt/d/Program Files (x86)/VMware/VMware Workstation/bin/:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR:/mnt/c/Program Files/dotnet/:/mnt/c/Program Files (x86)/Microsoft SQL Server/160/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/160/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/Client SDK/ODBC/170/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/160/DTS/Binn/:/mnt/c/Program Files (x86)/Microsoft SQL Server/160/DTS/Binn/:/mnt/c/Program Files/Azure Data Studio/bin:/mnt/c/Program Files/Microsoft SQL Server/150/Tools/Binn/:/mnt/d/Software/SQLite/SQLite-Tools:/mnt/d/MySQL/MySQL Server 8.0/bin:/mnt/d/Programs/cursor/resources/app/bin:/mnt/d/Program Files/nodejs/:/mnt/d/Program Files/nodejs/node_global/node_modules:/mnt/c/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/:/mnt/c/Program Files/Docker/Docker/resources/bin:/mnt/c/Program Files/Microsoft SQL Server/170/Tools/Binn/:/mnt/d/Program Files/Git/cmd:/mnt/d/MySQL/MySQL Shell 8.0/bin/:/mnt/d/python/python3.13.5/Scripts/:/mnt/d/python/python3.13.5/:/mnt/c/Users/hwm/AppData/Local/Programs/Python/Launcher/:/mnt/c/Users/hwm/AppData/Local/Microsoft/WindowsApps:/mnt/c/Program Files/Azure Data Studio/bin:/mnt/c/Users/hwm/.dotnet/tools:/mnt/d/Programs/cursor/resources/app/bin:/mnt/d/Program Files/nodejs/node_global:/mnt/d/Programs/Microsoft VS Code/bin:/mnt/d/Anaconda:/mnt/d/Anaconda/Scripts:/mnt/d/Anaconda/Library/bin:/snap/bin:/home/hwm/.vscode-server/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts'
+export PWD='/home/hwm/Document/lift_comm/build_isolated/lift_comm'
+export ROSLISP_PACKAGE_DIRECTORIES="/home/hwm/Document/lift_comm/devel_isolated/lift_comm/share/common-lisp:$ROSLISP_PACKAGE_DIRECTORIES"
+export ROS_PACKAGE_PATH="/home/hwm/Document/lift_comm/src/lift_comm:$ROS_PACKAGE_PATH"

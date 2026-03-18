@@ -1,0 +1,5 @@
+# Request
+bool entered
+---
+# Response
+bool roger

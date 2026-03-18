@@ -1,0 +1,2 @@
+lift_comm
+-DCATKIN_DEVEL_PREFIX=/home/hwm/Document/lift_comm/devel -DCMAKE_INSTALL_PREFIX=/home/hwm/Document/lift_comm/install -G Unix Makefiles
