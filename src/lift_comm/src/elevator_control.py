@@ -64,7 +64,7 @@ class ElevatorControl:
         self._running = True
         self._last_heartbeat = time.monotonic()
 
-        # 心跳线程
+        # 心跳线程（暂时关闭，需要时取消注释）
         threading.Thread(target=self._heartbeat_loop, daemon=True).start()
 
         self.last_status = None
@@ -90,20 +90,22 @@ class ElevatorControl:
         checksum = self._calc_checksum(cmd_data)
         return STX + payload + bytes([checksum]) + ETX
 
-    def _send_and_recv(self, cmd_data: bytes, expect_resp_cmd: int, timeout: float = 1.0) -> Optional[bytes]:
+    def _send_and_recv(self, cmd_data: bytes, expect_resp_cmd: int, timeout: float = 13.0) -> Optional[bytes]:
         packet = self._build_packet(cmd_data)
 
         with self._lock:
             try:
                 self.ser.reset_input_buffer()
                 self.ser.write(packet)
+                rospy.loginfo(f"【485】发送报文: {packet.hex()}")
 
                 start = time.monotonic()
                 resp = bytearray()
 
                 while time.monotonic() - start < timeout:
                     if self.ser.in_waiting:
-                        resp.extend(self.ser.read(self.ser.in_waiting))
+                        new_data = self.ser.read(self.ser.in_waiting)
+                        resp.extend(new_data)
 
                     if len(resp) >= 8 and resp.startswith(STX) and resp.endswith(ETX):
                         data_len = resp[4]
@@ -113,6 +115,8 @@ class ElevatorControl:
                         # = 头2 + 群号1 + 电梯号1 + len1 + data + checksum1 + 尾1
 
                         if len(resp) == expected_len:
+
+                            rospy.loginfo(f"【485】收到完整报文: {resp.hex()} (len={len(resp)})")
 
                             checksum = resp[data_start + data_len]#这个地方不需要-1了，因为data_len已经是data的长度了，checksum就在data的后面一个字节
                             calc = self._calc_checksum(resp[data_start:data_start + data_len])
@@ -125,10 +129,27 @@ class ElevatorControl:
                                 #机器人ID校验
                                 recv_robot_id = resp[data_start + 1]
 
-                                if cmd == expect_resp_cmd and recv_robot_id == self.robot_id:
-                                    return bytes(resp[data_start:data_start + data_len])
+                                rospy.loginfo(f"【485】解析: cmd=0x{cmd:02X}(期望0x{expect_resp_cmd:02X}) id=0x{recv_robot_id:02X}(期望0x{self.robot_id:02X})")
 
-                rospy.logwarn("电梯响应超时或校验失败")
+                                if cmd == expect_resp_cmd and recv_robot_id == self.robot_id:
+                                    
+                                    return bytes(resp[data_start:data_start + data_len])
+                                
+                                else:
+                                    rospy.logwarn(f"【485】命令或ID不匹配，丢弃该报文")
+                                    resp.clear()
+
+                            else:
+                                rospy.logwarn(f"【485】校验和不匹配: 收到=0x{checksum:02X} 计算=0x{calc:02X}")
+                                resp.clear()
+                        elif len(resp) > expected_len:
+                            rospy.logwarn(f"【485】报文过长: {resp.hex()} (len={len(resp)}, 期望={expected_len})")
+                            resp.clear()
+
+                    if len(resp) > 0 and time.monotonic() - start > timeout * 0.5 and len(resp) < 8:
+                        rospy.loginfo(f"【485】当前缓冲区({len(resp)}字节): {resp.hex()}")
+
+                rospy.logwarn(f"【485】电梯响应超时，最终缓冲区({len(resp)}字节): {resp.hex()}")
                 return None
 
             except Exception as e:
@@ -170,7 +191,9 @@ class ElevatorControl:
         door = 0 if front else 1
         data = bytes([CMD_REGISTER_FLOOR, self.robot_id, 0x00, (door << 7) | (floor_actual & 0x7F)])
         resp = self._send_and_recv(data, RESP_REGISTER_FLOOR)
-        return bool(resp and len(resp) >= 3 and (resp[2] & 0x01))
+        if resp:
+            rospy.loginfo(f"【485】收到完整报文: {resp.hex()} (len={len(resp)})")
+        return bool(resp and len(resp) >= 3 and (resp[1] & 0x01))
 
 
     def control_front_door(self, open: bool) -> Optional[Tuple[int, bool, bool, bool, bool, bool, bool]]:
@@ -180,7 +203,7 @@ class ElevatorControl:
             bits |= 0x10  # D4 前门开门
         else:
             bits |= 0x40  # D6 前门关门
-        data = bytes([CMD_DOOR_CONTROL, self.robot_id, 0x00, bits])
+        data = bytes([CMD_DOOR_CONTROL, self.robot_id,bits])
         resp=self._send_and_recv(data, RESP_DOOR_CONTROL)
         return self._parse_elevator_status(resp)
     
@@ -192,24 +215,24 @@ class ElevatorControl:
             bits |= 0x20  # D5 后门开门
         else:
             bits |= 0x80  # D7 后门关门
-        data = bytes([CMD_DOOR_CONTROL, self.robot_id, 0x00, bits])
+        data = bytes([CMD_DOOR_CONTROL, self.robot_id,bits])
         resp=self._send_and_recv(data, RESP_DOOR_CONTROL)
         return self._parse_elevator_status(resp)
 
 
     def heartbeat(self) -> bool:
         """和电梯间的心跳报文（保持通信链路活跃）"""
-        data = bytes([CMD_HEARTBEAT, self.robot_id, 0x00, 0x00, 0x00, 0x00, 0x00])
-        return self._send_and_recv(data, RESP_HEARTBEAT, timeout=0.8) is not None
+        data = bytes([CMD_HEARTBEAT, self.robot_id, 0x00])
+        return self._send_and_recv(data, RESP_HEARTBEAT, timeout=3) is not None
 
-    # def _heartbeat_loop(self):
-    #     while self._running:
-    #         if time.monotonic() - self._last_heartbeat >= 8.0:
-    #             if self.heartbeat():
-    #                 self._last_heartbeat = time.monotonic()
-    #             else:
-    #                 rospy.logwarn_throttle(10, "电梯心跳失败")
-    #         time.sleep(1.0)
+    def _heartbeat_loop(self):
+        while self._running:
+            if time.monotonic() - self._last_heartbeat >= 100.0:
+                if self.heartbeat():
+                    self._last_heartbeat = time.monotonic()
+                else:
+                    rospy.logwarn_throttle(10, "电梯心跳失败")
+            time.sleep(1.0)
 
     def close(self):
         self._running = False

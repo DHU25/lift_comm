@@ -67,14 +67,14 @@ set(lift_comm_CONFIG_INCLUDED TRUE)
 
 # set variables for source/devel/install prefixes
 if("FALSE" STREQUAL "TRUE")
-  set(lift_comm_SOURCE_PREFIX /home/hwm/Document/lift_comm/src/lift_comm)
-  set(lift_comm_DEVEL_PREFIX /home/hwm/Document/lift_comm/devel)
+  set(lift_comm_SOURCE_PREFIX /home/rbt/hwm/EleControl/lift_comm/src/lift_comm)
+  set(lift_comm_DEVEL_PREFIX /home/rbt/hwm/EleControl/lift_comm/devel)
   set(lift_comm_INSTALL_PREFIX "")
   set(lift_comm_PREFIX ${lift_comm_DEVEL_PREFIX})
 else()
   set(lift_comm_SOURCE_PREFIX "")
   set(lift_comm_DEVEL_PREFIX "")
-  set(lift_comm_INSTALL_PREFIX /home/hwm/Document/lift_comm/install)
+  set(lift_comm_INSTALL_PREFIX /home/rbt/hwm/EleControl/lift_comm/install)
   set(lift_comm_PREFIX ${lift_comm_INSTALL_PREFIX})
 endif()
 
@@ -156,7 +156,7 @@ foreach(library ${libraries})
     set(lib_path "")
     set(lib "${library}-NOTFOUND")
     # since the path where the library is found is returned we have to iterate over the paths manually
-    foreach(path /home/hwm/Document/lift_comm/install/lib;/opt/ros/noetic/lib)
+    foreach(path /home/rbt/hwm/EleControl/lift_comm/install/lib;/home/rbt/hwm/EleControl/lift_comm/devel/lib;/opt/ros/noetic/lib)
       find_library(lib ${library}
         PATHS ${path}
         NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)

@@ -1,9 +1,7 @@
 file(REMOVE_RECURSE
-  "/home/hwm/Document/lift_comm/devel/include/lift_comm/LiftCall.h"
-  "/home/hwm/Document/lift_comm/devel/include/lift_comm/LiftEnterPermission.h"
-  "/home/hwm/Document/lift_comm/devel/include/lift_comm/LiftEntered.h"
-  "/home/hwm/Document/lift_comm/devel/include/lift_comm/LiftExitPermission.h"
-  "/home/hwm/Document/lift_comm/devel/include/lift_comm/LiftLeft.h"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/include/lift_comm/Hodor.h"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/include/lift_comm/LiftCall.h"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/include/lift_comm/StateInquiry.h"
   "CMakeFiles/lift_comm_generate_messages_cpp"
 )
 

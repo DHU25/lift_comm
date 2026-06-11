@@ -57,10 +57,8 @@ find_package(catkin REQUIRED COMPONENTS
 add_service_files(
   FILES
   LiftCall.srv
-  LiftEnterPermission.srv
-  LiftEntered.srv
-  LiftExitPermission.srv
-  LiftLeft.srv
+  StateInquiry.srv
+  Hodor.srv
 )
 
 ## Generate actions in the 'action' folder

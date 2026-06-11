@@ -40,7 +40,7 @@ template<>
 struct MD5Sum< ::lift_comm::LiftCall > {
   static const char* value()
   {
-    return "bcfa274779fd2ca958e7af2ca3a9235e";
+    return "30bf6a8ca886ec45ac61a2f15d6032bf";
   }
 
   static const char* value(const ::lift_comm::LiftCall&) { return value(); }

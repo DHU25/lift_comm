@@ -5,7 +5,7 @@
 # or fall back to the destination set at configure time
 
 if test -z $_CATKIN_SETUP_DIR
-    set _CATKIN_SETUP_DIR /home/hwm/Document/lift_comm/install
+    set _CATKIN_SETUP_DIR /home/rbt/hwm/EleControl/lift_comm/install
 end
 
 set CATKIN_SETUP_UTIL_ARGS "--extend --local"

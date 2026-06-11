@@ -1,5 +1,5 @@
 {
-    "cmake.sourceDirectory": "/home/hwm/Document/lift_comm/src/lift_comm",
+    "cmake.sourceDirectory": "/home/xx/Documents/21Project/EleControl/lift_comm_isvalid/lift_comm/src",
     "python.autoComplete.extraPaths": [
         "/home/hwm/Document/lift_comm/devel/lib/python3/dist-packages",
         "/opt/ros/noetic/lib/python3/dist-packages"

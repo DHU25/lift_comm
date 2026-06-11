@@ -1,4 +1,4 @@
-prefix=/home/hwm/Document/lift_comm/install
+prefix=/home/rbt/hwm/EleControl/lift_comm/install
 
 Name: lift_comm
 Description: Description of lift_comm

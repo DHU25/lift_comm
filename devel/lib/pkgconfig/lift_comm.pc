@@ -1,8 +1,8 @@
-prefix=/home/hwm/Document/lift_comm/devel
+prefix=/home/rbt/hwm/EleControl/lift_comm/devel
 
 Name: lift_comm
 Description: Description of lift_comm
 Version: 0.0.0
-Cflags: -I/home/hwm/Document/lift_comm/devel/include
+Cflags: -I/home/rbt/hwm/EleControl/lift_comm/devel/include
 Libs: -L${prefix}/lib 
 Requires: message_runtime std_msgs

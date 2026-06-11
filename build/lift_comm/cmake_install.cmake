@@ -1,8 +1,8 @@
-# Install script for directory: /home/hwm/Document/lift_comm/src/lift_comm
+# Install script for directory: /home/rbt/hwm/EleControl/lift_comm/src/lift_comm
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/hwm/Document/lift_comm/install")
+  set(CMAKE_INSTALL_PREFIX "/home/rbt/hwm/EleControl/lift_comm/install")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -39,58 +39,56 @@ endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/lift_comm/srv" TYPE FILE FILES
-    "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv"
-    "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv"
-    "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv"
-    "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv"
-    "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv"
+    "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv"
+    "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv"
+    "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv"
     )
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/lift_comm/cmake" TYPE FILE FILES "/home/hwm/Document/lift_comm/build/lift_comm/catkin_generated/installspace/lift_comm-msg-paths.cmake")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/lift_comm/cmake" TYPE FILE FILES "/home/rbt/hwm/EleControl/lift_comm/build/lift_comm/catkin_generated/installspace/lift_comm-msg-paths.cmake")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include" TYPE DIRECTORY FILES "/home/hwm/Document/lift_comm/devel/include/lift_comm")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include" TYPE DIRECTORY FILES "/home/rbt/hwm/EleControl/lift_comm/devel/include/lift_comm")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/roseus/ros" TYPE DIRECTORY FILES "/home/hwm/Document/lift_comm/devel/share/roseus/ros/lift_comm")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/roseus/ros" TYPE DIRECTORY FILES "/home/rbt/hwm/EleControl/lift_comm/devel/share/roseus/ros/lift_comm")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/common-lisp/ros" TYPE DIRECTORY FILES "/home/hwm/Document/lift_comm/devel/share/common-lisp/ros/lift_comm")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/common-lisp/ros" TYPE DIRECTORY FILES "/home/rbt/hwm/EleControl/lift_comm/devel/share/common-lisp/ros/lift_comm")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/gennodejs/ros" TYPE DIRECTORY FILES "/home/hwm/Document/lift_comm/devel/share/gennodejs/ros/lift_comm")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/gennodejs/ros" TYPE DIRECTORY FILES "/home/rbt/hwm/EleControl/lift_comm/devel/share/gennodejs/ros/lift_comm")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  execute_process(COMMAND "/usr/bin/python3" -m compileall "/home/hwm/Document/lift_comm/devel/lib/python3/dist-packages/lift_comm")
+  execute_process(COMMAND "/home/rbt/hwm/EleControl/lift_comm/.venv/bin/python3" -m compileall "/home/rbt/hwm/EleControl/lift_comm/devel/lib/python3/dist-packages/lift_comm")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/python3/dist-packages" TYPE DIRECTORY FILES "/home/hwm/Document/lift_comm/devel/lib/python3/dist-packages/lift_comm")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/python3/dist-packages" TYPE DIRECTORY FILES "/home/rbt/hwm/EleControl/lift_comm/devel/lib/python3/dist-packages/lift_comm")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/pkgconfig" TYPE FILE FILES "/home/hwm/Document/lift_comm/build/lift_comm/catkin_generated/installspace/lift_comm.pc")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/pkgconfig" TYPE FILE FILES "/home/rbt/hwm/EleControl/lift_comm/build/lift_comm/catkin_generated/installspace/lift_comm.pc")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/lift_comm/cmake" TYPE FILE FILES "/home/hwm/Document/lift_comm/build/lift_comm/catkin_generated/installspace/lift_comm-msg-extras.cmake")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/lift_comm/cmake" TYPE FILE FILES "/home/rbt/hwm/EleControl/lift_comm/build/lift_comm/catkin_generated/installspace/lift_comm-msg-extras.cmake")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/lift_comm/cmake" TYPE FILE FILES
-    "/home/hwm/Document/lift_comm/build/lift_comm/catkin_generated/installspace/lift_commConfig.cmake"
-    "/home/hwm/Document/lift_comm/build/lift_comm/catkin_generated/installspace/lift_commConfig-version.cmake"
+    "/home/rbt/hwm/EleControl/lift_comm/build/lift_comm/catkin_generated/installspace/lift_commConfig.cmake"
+    "/home/rbt/hwm/EleControl/lift_comm/build/lift_comm/catkin_generated/installspace/lift_commConfig-version.cmake"
     )
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/lift_comm" TYPE FILE FILES "/home/hwm/Document/lift_comm/src/lift_comm/package.xml")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/lift_comm" TYPE FILE FILES "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/package.xml")
 endif()
 

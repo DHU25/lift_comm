@@ -7,7 +7,7 @@
 # new environment variables
 
 # modified environment variables
-export CMAKE_PREFIX_PATH="/home/hwm/Document/lift_comm/devel:$CMAKE_PREFIX_PATH"
-export PWD='/home/hwm/Document/lift_comm/build'
-export ROSLISP_PACKAGE_DIRECTORIES='/home/hwm/Document/lift_comm/devel/share/common-lisp'
-export ROS_PACKAGE_PATH="/home/hwm/Document/lift_comm/src:$ROS_PACKAGE_PATH"
+export LD_LIBRARY_PATH='/opt/ros/noetic/lib:/opt/ros/noetic/lib/x86_64-linux-gnu:/opt/MVS/bin/64:/opt/MVS/bin:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cuda-12.8/lib64'
+export PKG_CONFIG_PATH='/opt/ros/noetic/lib/pkgconfig:/opt/ros/noetic/lib/x86_64-linux-gnu/pkgconfig'
+export PWD='/home/rbt/hwm/EleControl/lift_comm/build'
+export PYTHONPATH='/opt/ros/noetic/lib/python3/dist-packages'

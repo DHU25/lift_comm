@@ -1,10 +1,8 @@
 file(REMOVE_RECURSE
-  "/home/hwm/Document/lift_comm/devel/share/roseus/ros/lift_comm/manifest.l"
-  "/home/hwm/Document/lift_comm/devel/share/roseus/ros/lift_comm/srv/LiftCall.l"
-  "/home/hwm/Document/lift_comm/devel/share/roseus/ros/lift_comm/srv/LiftEnterPermission.l"
-  "/home/hwm/Document/lift_comm/devel/share/roseus/ros/lift_comm/srv/LiftEntered.l"
-  "/home/hwm/Document/lift_comm/devel/share/roseus/ros/lift_comm/srv/LiftExitPermission.l"
-  "/home/hwm/Document/lift_comm/devel/share/roseus/ros/lift_comm/srv/LiftLeft.l"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/share/roseus/ros/lift_comm/manifest.l"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/share/roseus/ros/lift_comm/srv/Hodor.l"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/share/roseus/ros/lift_comm/srv/LiftCall.l"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/share/roseus/ros/lift_comm/srv/StateInquiry.l"
   "CMakeFiles/lift_comm_generate_messages_eus"
 )
 

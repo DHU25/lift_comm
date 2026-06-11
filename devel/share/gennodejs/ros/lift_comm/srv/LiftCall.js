@@ -21,40 +21,22 @@ class LiftCallRequest {
   constructor(initObj={}) {
     if (initObj === null) {
       // initObj === null is a special case for deserialization where we don't initialize fields
-      this.up = null;
       this.target_floor = null;
-      this.current_floor = null;
     }
     else {
-      if (initObj.hasOwnProperty('up')) {
-        this.up = initObj.up
-      }
-      else {
-        this.up = false;
-      }
       if (initObj.hasOwnProperty('target_floor')) {
         this.target_floor = initObj.target_floor
       }
       else {
         this.target_floor = 0;
       }
-      if (initObj.hasOwnProperty('current_floor')) {
-        this.current_floor = initObj.current_floor
-      }
-      else {
-        this.current_floor = 0;
-      }
     }
   }
 
   static serialize(obj, buffer, bufferOffset) {
     // Serializes a message object of type LiftCallRequest
-    // Serialize message field [up]
-    bufferOffset = _serializer.bool(obj.up, buffer, bufferOffset);
     // Serialize message field [target_floor]
     bufferOffset = _serializer.uint8(obj.target_floor, buffer, bufferOffset);
-    // Serialize message field [current_floor]
-    bufferOffset = _serializer.uint8(obj.current_floor, buffer, bufferOffset);
     return bufferOffset;
   }
 
@@ -62,17 +44,13 @@ class LiftCallRequest {
     //deserializes a message object of type LiftCallRequest
     let len;
     let data = new LiftCallRequest(null);
-    // Deserialize message field [up]
-    data.up = _deserializer.bool(buffer, bufferOffset);
     // Deserialize message field [target_floor]
     data.target_floor = _deserializer.uint8(buffer, bufferOffset);
-    // Deserialize message field [current_floor]
-    data.current_floor = _deserializer.uint8(buffer, bufferOffset);
     return data;
   }
 
   static getMessageSize(object) {
-    return 3;
+    return 1;
   }
 
   static datatype() {
@@ -82,16 +60,14 @@ class LiftCallRequest {
 
   static md5sum() {
     //Returns md5sum for a message object
-    return 'b187543a11d6f83455c1f963215deada';
+    return '1ab729d9e2848236c1255a519de054c5';
   }
 
   static messageDefinition() {
     // Returns full string definition for message
     return `
     # Request
-    bool up
     uint8 target_floor
-    uint8 current_floor
     
     `;
   }
@@ -102,25 +78,11 @@ class LiftCallRequest {
       msg = {};
     }
     const resolved = new LiftCallRequest(null);
-    if (msg.up !== undefined) {
-      resolved.up = msg.up;
-    }
-    else {
-      resolved.up = false
-    }
-
     if (msg.target_floor !== undefined) {
       resolved.target_floor = msg.target_floor;
     }
     else {
       resolved.target_floor = 0
-    }
-
-    if (msg.current_floor !== undefined) {
-      resolved.current_floor = msg.current_floor;
-    }
-    else {
-      resolved.current_floor = 0
     }
 
     return resolved;
@@ -131,22 +93,22 @@ class LiftCallResponse {
   constructor(initObj={}) {
     if (initObj === null) {
       // initObj === null is a special case for deserialization where we don't initialize fields
-      this.roger = null;
+      this.success = null;
     }
     else {
-      if (initObj.hasOwnProperty('roger')) {
-        this.roger = initObj.roger
+      if (initObj.hasOwnProperty('success')) {
+        this.success = initObj.success
       }
       else {
-        this.roger = false;
+        this.success = false;
       }
     }
   }
 
   static serialize(obj, buffer, bufferOffset) {
     // Serializes a message object of type LiftCallResponse
-    // Serialize message field [roger]
-    bufferOffset = _serializer.bool(obj.roger, buffer, bufferOffset);
+    // Serialize message field [success]
+    bufferOffset = _serializer.bool(obj.success, buffer, bufferOffset);
     return bufferOffset;
   }
 
@@ -154,8 +116,8 @@ class LiftCallResponse {
     //deserializes a message object of type LiftCallResponse
     let len;
     let data = new LiftCallResponse(null);
-    // Deserialize message field [roger]
-    data.roger = _deserializer.bool(buffer, bufferOffset);
+    // Deserialize message field [success]
+    data.success = _deserializer.bool(buffer, bufferOffset);
     return data;
   }
 
@@ -170,14 +132,15 @@ class LiftCallResponse {
 
   static md5sum() {
     //Returns md5sum for a message object
-    return '79bdd40a1a6d479c85d1f4de9a283cae';
+    return '358e233cde0c8a8bcfea4ce193f8fc15';
   }
 
   static messageDefinition() {
     // Returns full string definition for message
     return `
     # Response
-    bool roger
+    bool success
+    
     
     `;
   }
@@ -188,11 +151,11 @@ class LiftCallResponse {
       msg = {};
     }
     const resolved = new LiftCallResponse(null);
-    if (msg.roger !== undefined) {
-      resolved.roger = msg.roger;
+    if (msg.success !== undefined) {
+      resolved.success = msg.success;
     }
     else {
-      resolved.roger = false
+      resolved.success = false
     }
 
     return resolved;
@@ -202,6 +165,6 @@ class LiftCallResponse {
 module.exports = {
   Request: LiftCallRequest,
   Response: LiftCallResponse,
-  md5sum() { return 'bcfa274779fd2ca958e7af2ca3a9235e'; },
+  md5sum() { return '30bf6a8ca886ec45ac61a2f15d6032bf'; },
   datatype() { return 'lift_comm/LiftCall'; }
 };

@@ -1,6 +1,6 @@
 # generated from genmsg/cmake/pkg-genmsg.cmake.em
 
-message(STATUS "lift_comm: 0 messages, 5 services")
+message(STATUS "lift_comm: 0 messages, 3 services")
 
 set(MSG_I_FLAGS "-Istd_msgs:/opt/ros/noetic/share/std_msgs/cmake/../msg")
 
@@ -17,29 +17,19 @@ add_custom_target(lift_comm_generate_messages ALL)
 
 
 
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
 add_custom_target(_lift_comm_generate_messages_check_deps_${_filename}
-  COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "lift_comm" "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv" ""
+  COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "lift_comm" "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv" ""
 )
 
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv" NAME_WE)
 add_custom_target(_lift_comm_generate_messages_check_deps_${_filename}
-  COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "lift_comm" "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv" ""
+  COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "lift_comm" "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv" ""
 )
 
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv" NAME_WE)
 add_custom_target(_lift_comm_generate_messages_check_deps_${_filename}
-  COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "lift_comm" "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv" ""
-)
-
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv" NAME_WE)
-add_custom_target(_lift_comm_generate_messages_check_deps_${_filename}
-  COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "lift_comm" "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv" ""
-)
-
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv" NAME_WE)
-add_custom_target(_lift_comm_generate_messages_check_deps_${_filename}
-  COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "lift_comm" "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv" ""
+  COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "lift_comm" "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv" ""
 )
 
 #
@@ -51,31 +41,19 @@ add_custom_target(_lift_comm_generate_messages_check_deps_${_filename}
 
 ### Generating Services
 _generate_srv_cpp(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${gencpp_INSTALL_DIR}/lift_comm
 )
 _generate_srv_cpp(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${gencpp_INSTALL_DIR}/lift_comm
 )
 _generate_srv_cpp(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv"
-  "${MSG_I_FLAGS}"
-  ""
-  ${CATKIN_DEVEL_PREFIX}/${gencpp_INSTALL_DIR}/lift_comm
-)
-_generate_srv_cpp(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv"
-  "${MSG_I_FLAGS}"
-  ""
-  ${CATKIN_DEVEL_PREFIX}/${gencpp_INSTALL_DIR}/lift_comm
-)
-_generate_srv_cpp(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${gencpp_INSTALL_DIR}/lift_comm
@@ -93,15 +71,11 @@ add_custom_target(lift_comm_generate_messages_cpp
 add_dependencies(lift_comm_generate_messages lift_comm_generate_messages_cpp)
 
 # add dependencies to all check dependencies targets
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_cpp _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_cpp _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv" NAME_WE)
-add_dependencies(lift_comm_generate_messages_cpp _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv" NAME_WE)
-add_dependencies(lift_comm_generate_messages_cpp _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_cpp _lift_comm_generate_messages_check_deps_${_filename})
 
 # target for backward compatibility
@@ -116,31 +90,19 @@ list(APPEND ${PROJECT_NAME}_EXPORTED_TARGETS lift_comm_generate_messages_cpp)
 
 ### Generating Services
 _generate_srv_eus(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${geneus_INSTALL_DIR}/lift_comm
 )
 _generate_srv_eus(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${geneus_INSTALL_DIR}/lift_comm
 )
 _generate_srv_eus(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv"
-  "${MSG_I_FLAGS}"
-  ""
-  ${CATKIN_DEVEL_PREFIX}/${geneus_INSTALL_DIR}/lift_comm
-)
-_generate_srv_eus(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv"
-  "${MSG_I_FLAGS}"
-  ""
-  ${CATKIN_DEVEL_PREFIX}/${geneus_INSTALL_DIR}/lift_comm
-)
-_generate_srv_eus(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${geneus_INSTALL_DIR}/lift_comm
@@ -158,15 +120,11 @@ add_custom_target(lift_comm_generate_messages_eus
 add_dependencies(lift_comm_generate_messages lift_comm_generate_messages_eus)
 
 # add dependencies to all check dependencies targets
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_eus _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_eus _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv" NAME_WE)
-add_dependencies(lift_comm_generate_messages_eus _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv" NAME_WE)
-add_dependencies(lift_comm_generate_messages_eus _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_eus _lift_comm_generate_messages_check_deps_${_filename})
 
 # target for backward compatibility
@@ -181,31 +139,19 @@ list(APPEND ${PROJECT_NAME}_EXPORTED_TARGETS lift_comm_generate_messages_eus)
 
 ### Generating Services
 _generate_srv_lisp(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${genlisp_INSTALL_DIR}/lift_comm
 )
 _generate_srv_lisp(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${genlisp_INSTALL_DIR}/lift_comm
 )
 _generate_srv_lisp(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv"
-  "${MSG_I_FLAGS}"
-  ""
-  ${CATKIN_DEVEL_PREFIX}/${genlisp_INSTALL_DIR}/lift_comm
-)
-_generate_srv_lisp(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv"
-  "${MSG_I_FLAGS}"
-  ""
-  ${CATKIN_DEVEL_PREFIX}/${genlisp_INSTALL_DIR}/lift_comm
-)
-_generate_srv_lisp(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${genlisp_INSTALL_DIR}/lift_comm
@@ -223,15 +169,11 @@ add_custom_target(lift_comm_generate_messages_lisp
 add_dependencies(lift_comm_generate_messages lift_comm_generate_messages_lisp)
 
 # add dependencies to all check dependencies targets
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_lisp _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_lisp _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv" NAME_WE)
-add_dependencies(lift_comm_generate_messages_lisp _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv" NAME_WE)
-add_dependencies(lift_comm_generate_messages_lisp _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_lisp _lift_comm_generate_messages_check_deps_${_filename})
 
 # target for backward compatibility
@@ -246,31 +188,19 @@ list(APPEND ${PROJECT_NAME}_EXPORTED_TARGETS lift_comm_generate_messages_lisp)
 
 ### Generating Services
 _generate_srv_nodejs(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${gennodejs_INSTALL_DIR}/lift_comm
 )
 _generate_srv_nodejs(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${gennodejs_INSTALL_DIR}/lift_comm
 )
 _generate_srv_nodejs(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv"
-  "${MSG_I_FLAGS}"
-  ""
-  ${CATKIN_DEVEL_PREFIX}/${gennodejs_INSTALL_DIR}/lift_comm
-)
-_generate_srv_nodejs(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv"
-  "${MSG_I_FLAGS}"
-  ""
-  ${CATKIN_DEVEL_PREFIX}/${gennodejs_INSTALL_DIR}/lift_comm
-)
-_generate_srv_nodejs(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${gennodejs_INSTALL_DIR}/lift_comm
@@ -288,15 +218,11 @@ add_custom_target(lift_comm_generate_messages_nodejs
 add_dependencies(lift_comm_generate_messages lift_comm_generate_messages_nodejs)
 
 # add dependencies to all check dependencies targets
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_nodejs _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_nodejs _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv" NAME_WE)
-add_dependencies(lift_comm_generate_messages_nodejs _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv" NAME_WE)
-add_dependencies(lift_comm_generate_messages_nodejs _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_nodejs _lift_comm_generate_messages_check_deps_${_filename})
 
 # target for backward compatibility
@@ -311,31 +237,19 @@ list(APPEND ${PROJECT_NAME}_EXPORTED_TARGETS lift_comm_generate_messages_nodejs)
 
 ### Generating Services
 _generate_srv_py(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/lift_comm
 )
 _generate_srv_py(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/lift_comm
 )
 _generate_srv_py(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv"
-  "${MSG_I_FLAGS}"
-  ""
-  ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/lift_comm
-)
-_generate_srv_py(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv"
-  "${MSG_I_FLAGS}"
-  ""
-  ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/lift_comm
-)
-_generate_srv_py(lift_comm
-  "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv"
+  "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv"
   "${MSG_I_FLAGS}"
   ""
   ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/lift_comm
@@ -353,15 +267,11 @@ add_custom_target(lift_comm_generate_messages_py
 add_dependencies(lift_comm_generate_messages lift_comm_generate_messages_py)
 
 # add dependencies to all check dependencies targets
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/LiftCall.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_py _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEnterPermission.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/StateInquiry.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_py _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftEntered.srv" NAME_WE)
-add_dependencies(lift_comm_generate_messages_py _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftExitPermission.srv" NAME_WE)
-add_dependencies(lift_comm_generate_messages_py _lift_comm_generate_messages_check_deps_${_filename})
-get_filename_component(_filename "/home/hwm/Document/lift_comm/src/lift_comm/srv/LiftLeft.srv" NAME_WE)
+get_filename_component(_filename "/home/rbt/hwm/EleControl/lift_comm/src/lift_comm/srv/Hodor.srv" NAME_WE)
 add_dependencies(lift_comm_generate_messages_py _lift_comm_generate_messages_check_deps_${_filename})
 
 # target for backward compatibility
@@ -418,7 +328,7 @@ if(TARGET std_msgs_generate_messages_nodejs)
 endif()
 
 if(genpy_INSTALL_DIR AND EXISTS ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/lift_comm)
-  install(CODE "execute_process(COMMAND \"/usr/bin/python3\" -m compileall \"${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/lift_comm\")")
+  install(CODE "execute_process(COMMAND \"/home/rbt/hwm/EleControl/lift_comm/.venv/bin/python3\" -m compileall \"${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/lift_comm\")")
   # install generated code
   install(
     DIRECTORY ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/lift_comm

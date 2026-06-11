@@ -24,27 +24,17 @@ struct LiftCallRequest_
   typedef LiftCallRequest_<ContainerAllocator> Type;
 
   LiftCallRequest_()
-    : up(false)
-    , target_floor(0)
-    , current_floor(0)  {
+    : target_floor(0)  {
     }
   LiftCallRequest_(const ContainerAllocator& _alloc)
-    : up(false)
-    , target_floor(0)
-    , current_floor(0)  {
+    : target_floor(0)  {
   (void)_alloc;
     }
 
 
 
-   typedef uint8_t _up_type;
-  _up_type up;
-
    typedef uint8_t _target_floor_type;
   _target_floor_type target_floor;
-
-   typedef uint8_t _current_floor_type;
-  _current_floor_type current_floor;
 
 
 
@@ -75,9 +65,7 @@ return s;
 template<typename ContainerAllocator1, typename ContainerAllocator2>
 bool operator==(const ::lift_comm::LiftCallRequest_<ContainerAllocator1> & lhs, const ::lift_comm::LiftCallRequest_<ContainerAllocator2> & rhs)
 {
-  return lhs.up == rhs.up &&
-    lhs.target_floor == rhs.target_floor &&
-    lhs.current_floor == rhs.current_floor;
+  return lhs.target_floor == rhs.target_floor;
 }
 
 template<typename ContainerAllocator1, typename ContainerAllocator2>
@@ -134,12 +122,12 @@ struct MD5Sum< ::lift_comm::LiftCallRequest_<ContainerAllocator> >
 {
   static const char* value()
   {
-    return "b187543a11d6f83455c1f963215deada";
+    return "1ab729d9e2848236c1255a519de054c5";
   }
 
   static const char* value(const ::lift_comm::LiftCallRequest_<ContainerAllocator>&) { return value(); }
-  static const uint64_t static_value1 = 0xb187543a11d6f834ULL;
-  static const uint64_t static_value2 = 0x55c1f963215deadaULL;
+  static const uint64_t static_value1 = 0x1ab729d9e2848236ULL;
+  static const uint64_t static_value2 = 0xc1255a519de054c5ULL;
 };
 
 template<class ContainerAllocator>
@@ -159,9 +147,7 @@ struct Definition< ::lift_comm::LiftCallRequest_<ContainerAllocator> >
   static const char* value()
   {
     return "# Request\n"
-"bool up\n"
 "uint8 target_floor\n"
-"uint8 current_floor\n"
 ;
   }
 
@@ -180,9 +166,7 @@ namespace serialization
   {
     template<typename Stream, typename T> inline static void allInOne(Stream& stream, T m)
     {
-      stream.next(m.up);
       stream.next(m.target_floor);
-      stream.next(m.current_floor);
     }
 
     ROS_DECLARE_ALLINONE_SERIALIZER
@@ -203,16 +187,8 @@ struct Printer< ::lift_comm::LiftCallRequest_<ContainerAllocator> >
   {
     if (false || !indent.empty())
       s << std::endl;
-    s << indent << "up: ";
-    Printer<uint8_t>::stream(s, indent + "  ", v.up);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "target_floor: ";
     Printer<uint8_t>::stream(s, indent + "  ", v.target_floor);
-    if (true || !indent.empty())
-      s << std::endl;
-    s << indent << "current_floor: ";
-    Printer<uint8_t>::stream(s, indent + "  ", v.current_floor);
   }
 };
 

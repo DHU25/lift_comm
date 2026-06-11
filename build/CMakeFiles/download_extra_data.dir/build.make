@@ -43,10 +43,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/hwm/Document/lift_comm/src
+CMAKE_SOURCE_DIR = /home/rbt/hwm/EleControl/lift_comm/src
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/hwm/Document/lift_comm/build
+CMAKE_BINARY_DIR = /home/rbt/hwm/EleControl/lift_comm/build
 
 # Utility rule file for download_extra_data.
 
@@ -67,6 +67,6 @@ CMakeFiles/download_extra_data.dir/clean:
 .PHONY : CMakeFiles/download_extra_data.dir/clean
 
 CMakeFiles/download_extra_data.dir/depend:
-	cd /home/hwm/Document/lift_comm/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/hwm/Document/lift_comm/src /home/hwm/Document/lift_comm/src /home/hwm/Document/lift_comm/build /home/hwm/Document/lift_comm/build /home/hwm/Document/lift_comm/build/CMakeFiles/download_extra_data.dir/DependInfo.cmake --color=$(COLOR)
+	cd /home/rbt/hwm/EleControl/lift_comm/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/rbt/hwm/EleControl/lift_comm/src /home/rbt/hwm/EleControl/lift_comm/src /home/rbt/hwm/EleControl/lift_comm/build /home/rbt/hwm/EleControl/lift_comm/build /home/rbt/hwm/EleControl/lift_comm/build/CMakeFiles/download_extra_data.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : CMakeFiles/download_extra_data.dir/depend
 

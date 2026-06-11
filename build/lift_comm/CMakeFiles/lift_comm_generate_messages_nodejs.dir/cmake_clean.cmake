@@ -1,9 +1,7 @@
 file(REMOVE_RECURSE
-  "/home/hwm/Document/lift_comm/devel/share/gennodejs/ros/lift_comm/srv/LiftCall.js"
-  "/home/hwm/Document/lift_comm/devel/share/gennodejs/ros/lift_comm/srv/LiftEnterPermission.js"
-  "/home/hwm/Document/lift_comm/devel/share/gennodejs/ros/lift_comm/srv/LiftEntered.js"
-  "/home/hwm/Document/lift_comm/devel/share/gennodejs/ros/lift_comm/srv/LiftExitPermission.js"
-  "/home/hwm/Document/lift_comm/devel/share/gennodejs/ros/lift_comm/srv/LiftLeft.js"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/share/gennodejs/ros/lift_comm/srv/Hodor.js"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/share/gennodejs/ros/lift_comm/srv/LiftCall.js"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/share/gennodejs/ros/lift_comm/srv/StateInquiry.js"
   "CMakeFiles/lift_comm_generate_messages_nodejs"
 )
 

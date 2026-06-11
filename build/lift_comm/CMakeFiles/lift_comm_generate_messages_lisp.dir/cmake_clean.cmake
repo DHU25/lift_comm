@@ -1,9 +1,7 @@
 file(REMOVE_RECURSE
-  "/home/hwm/Document/lift_comm/devel/share/common-lisp/ros/lift_comm/srv/LiftCall.lisp"
-  "/home/hwm/Document/lift_comm/devel/share/common-lisp/ros/lift_comm/srv/LiftEnterPermission.lisp"
-  "/home/hwm/Document/lift_comm/devel/share/common-lisp/ros/lift_comm/srv/LiftEntered.lisp"
-  "/home/hwm/Document/lift_comm/devel/share/common-lisp/ros/lift_comm/srv/LiftExitPermission.lisp"
-  "/home/hwm/Document/lift_comm/devel/share/common-lisp/ros/lift_comm/srv/LiftLeft.lisp"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/share/common-lisp/ros/lift_comm/srv/Hodor.lisp"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/share/common-lisp/ros/lift_comm/srv/LiftCall.lisp"
+  "/home/rbt/hwm/EleControl/lift_comm/devel/share/common-lisp/ros/lift_comm/srv/StateInquiry.lisp"
   "CMakeFiles/lift_comm_generate_messages_lisp"
 )
 

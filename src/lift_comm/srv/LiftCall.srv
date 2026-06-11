@@ -1,7 +1,5 @@
 # Request
-bool up
 uint8 target_floor
-uint8 current_floor
 ---
 # Response
-bool roger
+bool success

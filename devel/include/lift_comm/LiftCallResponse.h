@@ -24,17 +24,17 @@ struct LiftCallResponse_
   typedef LiftCallResponse_<ContainerAllocator> Type;
 
   LiftCallResponse_()
-    : roger(false)  {
+    : success(false)  {
     }
   LiftCallResponse_(const ContainerAllocator& _alloc)
-    : roger(false)  {
+    : success(false)  {
   (void)_alloc;
     }
 
 
 
-   typedef uint8_t _roger_type;
-  _roger_type roger;
+   typedef uint8_t _success_type;
+  _success_type success;
 
 
 
@@ -65,7 +65,7 @@ return s;
 template<typename ContainerAllocator1, typename ContainerAllocator2>
 bool operator==(const ::lift_comm::LiftCallResponse_<ContainerAllocator1> & lhs, const ::lift_comm::LiftCallResponse_<ContainerAllocator2> & rhs)
 {
-  return lhs.roger == rhs.roger;
+  return lhs.success == rhs.success;
 }
 
 template<typename ContainerAllocator1, typename ContainerAllocator2>
@@ -122,12 +122,12 @@ struct MD5Sum< ::lift_comm::LiftCallResponse_<ContainerAllocator> >
 {
   static const char* value()
   {
-    return "79bdd40a1a6d479c85d1f4de9a283cae";
+    return "358e233cde0c8a8bcfea4ce193f8fc15";
   }
 
   static const char* value(const ::lift_comm::LiftCallResponse_<ContainerAllocator>&) { return value(); }
-  static const uint64_t static_value1 = 0x79bdd40a1a6d479cULL;
-  static const uint64_t static_value2 = 0x85d1f4de9a283caeULL;
+  static const uint64_t static_value1 = 0x358e233cde0c8a8bULL;
+  static const uint64_t static_value2 = 0xcfea4ce193f8fc15ULL;
 };
 
 template<class ContainerAllocator>
@@ -147,7 +147,8 @@ struct Definition< ::lift_comm::LiftCallResponse_<ContainerAllocator> >
   static const char* value()
   {
     return "# Response\n"
-"bool roger\n"
+"bool success\n"
+"\n"
 ;
   }
 
@@ -166,7 +167,7 @@ namespace serialization
   {
     template<typename Stream, typename T> inline static void allInOne(Stream& stream, T m)
     {
-      stream.next(m.roger);
+      stream.next(m.success);
     }
 
     ROS_DECLARE_ALLINONE_SERIALIZER
@@ -187,8 +188,8 @@ struct Printer< ::lift_comm::LiftCallResponse_<ContainerAllocator> >
   {
     if (false || !indent.empty())
       s << std::endl;
-    s << indent << "roger: ";
-    Printer<uint8_t>::stream(s, indent + "  ", v.roger);
+    s << indent << "success: ";
+    Printer<uint8_t>::stream(s, indent + "  ", v.success);
   }
 };
 
